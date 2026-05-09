@@ -1,0 +1,19 @@
+{
+  "name": "infra",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "postinstall": "pnpm --filter @infra/api prisma:generate",
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "db:push": "sh -c 'set -a; [ -f .env ] && . ./.env; set +a; pnpm --filter @infra/api prisma:db-push'",
+    "infra:up": "DOCKER_CONFIG=/tmp/infra-docker-config DOCKER_HOST=unix:///Users/taro/.docker/run/docker.sock ~/.docker/cli-plugins/docker-compose up -d --pull never",
+    "infra:down": "DOCKER_CONFIG=/tmp/infra-docker-config DOCKER_HOST=unix:///Users/taro/.docker/run/docker.sock ~/.docker/cli-plugins/docker-compose down",
+    "infra:logs": "DOCKER_CONFIG=/tmp/infra-docker-config DOCKER_HOST=unix:///Users/taro/.docker/run/docker.sock ~/.docker/cli-plugins/docker-compose logs -f"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
